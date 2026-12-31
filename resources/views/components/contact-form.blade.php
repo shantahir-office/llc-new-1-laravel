@@ -46,6 +46,20 @@
         ],
     ],
 ])
+@php
+    // Tailwind classes
+    $formLabel =
+        'mb-1.5 block text-xs font-semibold uppercase leading-4 tracking-[0.6px] text-secondary 4xl:text-[12.12px]';
+
+    $formField =
+        'w-full border-0 bg-white text-sm font-medium leading-[18px] text-primary outline-none placeholder:text-placeholder focus:ring-2 focus:ring-secondary 4xl:text-[14.14px]';
+
+    // Input dropdown button
+    $formControl = $formField . ' rounded-full px-5 py-[12px] xl:py-[15px]';
+
+    // Textarea
+    $formTextarea = $formField . ' resize-none rounded-2xl p-4';
+@endphp
 
 <img src="{{ asset('assets/images/icons/statue2.webp') }}" alt="statue 2" aria-hidden="true" loading="lazy" decoding="async"
     width="458" height="930"
@@ -64,8 +78,8 @@
                 <span
                     class="text-xs font-semibold uppercase leading-4 tracking-[1.2px] text-secondary 4xl:text-[12.12px]">Priority
                     Retainer Desk</span>
-                <h3 class="mb-0 text-lg font-bold leading-7 text-white 4xl:text-[18.18px]">Immediate Partner
-                    Consultation</h3>
+                <span class="block mb-0 text-lg font-bold leading-7 text-white 4xl:text-[18.18px]">Immediate Partner
+                    Consultation</span>
                 <p class="mb-0 pt-[1.5px] text-xs leading-5 text-muted 4xl:text-[12.12px]">
                     All preliminary inquiries are strictly protected under attorney-client privilege protocols.
                 </p>
@@ -75,45 +89,45 @@
         {{-- Right form --}}
         <div class="flex flex-col gap-6 p-6 sm:p-10 4xl:p-[56.57px]">
             <div class="flex flex-col gap-2">
-                <span
-                    class="sub-title text-secondary">
+                <span class="sub-title text-secondary">
                     <span class="w-6 border-t border-secondary"></span>Get In Touch
                 </span>
                 <h2 class="mb-0 section-title 4xl:text-[36px] 4xl:leading-10 text-white">{{ $title }}
                 </h2>
                 <p class="mb-0 text-sm leading-5 text-muted 4xl:text-[14.14px]">{{ $description }}</p>
             </div>
-
             <form class="flex flex-col gap-4" novalidate>
                 <div class="grid gap-4 sm:grid-cols-2">
                     <div>
-                        <label for="cf_name" class="form-label">Full Legal Name</label>
-                        <input id="cf_name" type="text" class="form-control name" placeholder="Enter Your Name"
-                            required>
+                        <label for="cf_name" class="{{ $formLabel }}">Full Legal Name</label>
+                        <input id="cf_name" type="text" class="{{ $formControl }} name"
+                            placeholder="Enter Your Name" autocomplete="name" required>
                     </div>
                     <div>
-                        <label for="cf_phone" class="form-label">Phone Number</label>
-                        <input id="cf_phone" type="tel" class="form-control phone" placeholder="Enter Your Phone Number">
+                        <label for="cf_phone" class="{{ $formLabel }}">Phone Number</label>
+                        <input id="cf_phone" type="tel" class="{{ $formControl }} phone"
+                            placeholder="Enter Your Phone Number" autocomplete="tel">
                     </div>
                 </div>
 
                 <div class="grid gap-4 sm:grid-cols-2">
                     <div>
-                        <label for="cf_email" class="form-label">Corporate Email</label>
-                        <input id="cf_email" type="email" class="form-control email"
-                            placeholder="Enter Your Email Address">
+                        <label for="cf_email" class="{{ $formLabel }}">Corporate Email</label>
+                        <input id="cf_email" type="email" class="{{ $formControl }} email"
+                            placeholder="Enter Your Email Address" autocomplete="email">
                     </div>
                     <div>
-                        <span class="form-label">Practice Area</span>
+                        <span class="{{ $formLabel }}" id="practiceLabel">Practice Area</span>
 
                         <div class="relative" data-twe-dropdown-ref>
                             <button type="button" id="practiceDropdown" data-twe-dropdown-toggle-ref
-                                aria-expanded="false"
-                                class="form-control flex items-center justify-between gap-3 text-left">
-                                <span class="truncate" data-practice-label>{{ $services[0]['title'] }}</span>
+                                aria-expanded="false" aria-labelledby="practiceLabel practiceDropdown"
+                                class="{{ $formControl }} flex items-center justify-between gap-3 text-left">
+                                <span class="truncate"
+                                    data-practice-label>{{ $services[0]['title'] ?? 'Select a Practice Area' }}</span>
                                 <x-svgs.chevron width="14" height="14" class="shrink-0" />
                             </button>
-                            <input type="hidden" class="practice-area" value="{{ $services[0]['title'] }}"
+                            <input type="hidden" class="practice-area" value="{{ $services[0]['title'] ?? '' }}"
                                 data-practice-input>
 
                             <ul class="absolute z-[1000] m-0 hidden w-full list-none overflow-hidden rounded-2xl bg-white py-2 shadow-lg data-[twe-dropdown-show]:block"
@@ -132,12 +146,12 @@
                 </div>
 
                 <div class="pb-1.5">
-                    <label for="cf_message" class="form-label">Brief Description of Matter</label>
-                    <textarea id="cf_message" rows="3" class="form-control message resize-none rounded-2xl p-4"
-                        placeholder="Enter Your Message" required></textarea>
+                    <label for="cf_message" class="{{ $formLabel }}">Brief Description of Matter</label>
+                    <textarea id="cf_message" rows="3" class="{{ $formTextarea }} message" placeholder="Enter Your Message" required></textarea>
                 </div>
 
-                <p id="errormsg" class="mb-0 hidden text-sm text-red-400"></p>
+                  <div class="my-2 mb-3 w-full rounded-[2px] border border-red-500 bg-white p-1 text-red-600"
+                    style="display:none" id="errormsg"></div>
 
                 <div class="pt-2">
                     <x-banner-btn btnClass="contactformsubmit" text="Book Appointment" type="button" />

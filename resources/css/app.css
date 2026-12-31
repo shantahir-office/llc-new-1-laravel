@@ -171,7 +171,7 @@
     }
 
 
-    /* ---------- Feature cards ---------- */
+    /* ---------- home Feature cards ---------- */
     .feature-card {
         @apply flex flex-col gap-[11.3px] rounded-2xl border border-black/[0.04] bg-white p-7
         shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-all duration-300
@@ -181,24 +181,7 @@
         @apply flex size-12 items-center justify-center rounded-xl bg-secondary text-primary;
     }
 
-   
 
-    /* ---------- Service cards ---------- */
-    .service-card {
-        @apply rounded-[26.6px] bg-light p-[12.6px] pb-[25px] shadow-[0_10px_30px_-12px_rgba(26,8,20,0.12)];
-    }
-    .service-card img {
-        @apply aspect-[439/302] w-full object-cover transition-transform duration-700;
-    }
-    .service-card:hover img {
-        transform: scale(1.06);
-    }
-    .service-arrow {
-        @apply flex size-12 4xl:size-[54.57px] shrink-0 items-center justify-center rounded-full bg-primary text-white transition-all duration-300;
-    }
-    .service-card:hover .service-arrow {
-        @apply bg-secondary text-primary;
-    }
 
     /* ----------Contact Form css---------- */
     .form-label {

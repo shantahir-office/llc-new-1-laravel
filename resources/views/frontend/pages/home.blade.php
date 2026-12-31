@@ -164,10 +164,17 @@
     </section>
     {{-- Industries Section End --}}
 
-    
+
     {{-- FAQ Section Start --}}
     <section class="relative overflow-hidden bg-light viewport-section">
         <x-faq />
     </section>
     {{-- FAQ Section End --}}
+
+
+    {{-- Pacakges Section Start --}}
+    <section class="relative overflow-hidden bg-light viewport-section">
+        <x-packages />
+    </section>
+    {{-- Pacakges Section End --}}
 @endsection
